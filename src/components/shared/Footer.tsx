@@ -1,7 +1,8 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MotionScope } from '@/lib/motion/MotionScope';
-import { images } from '@/data/assets';
+import { images, photoCredits } from '@/data/assets';
 import { contact, footer } from '@/data/site';
 import { FooterDoodle } from './FooterDoodle';
 import styles from './Footer.module.css';
@@ -74,6 +75,26 @@ export function Footer() {
             ))}
           </span>
         </div>
+        {/* Each credit carries its own licence: "author (licence)", author → file page, licence → deed. */}
+        <p className={styles.credits}>
+          Some photos via Wikimedia Commons:{' '}
+          {photoCredits.map((c, i) => (
+            <Fragment key={c.source}>
+              <span className={styles.credit}>
+                <a href={c.source} target="_blank" rel="noopener noreferrer" className={styles.legalLink}>
+                  {c.author}
+                </a>{' '}
+                (
+                <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className={styles.legalLink}>
+                  {c.licence}
+                </a>
+                )
+              </span>
+              {/* The separator sits outside the nowrap span, so the line can break between credits. */}
+              {i < photoCredits.length - 1 ? ', ' : ''}
+            </Fragment>
+          ))}
+        </p>
       </MotionScope>
     </footer>
   );

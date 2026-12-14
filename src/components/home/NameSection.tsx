@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { images } from '@/data/assets';
 import styles from './NameSection.module.css';
 
-/** #name: the name / definition section. */
+/** #name: the name section. */
 export function NameSection() {
   return (
     <section id="name" className={styles.section}>
@@ -35,15 +35,6 @@ export function NameSection() {
             sizes="(min-width: 1100px) 50vw, 100vw"
             className={styles.img}
           />
-        </div>
-        <div data-tv-reveal="" className={`${styles.card} tv-dark`}>
-          <div>
-            <p className={styles.word}>Truvolt</p>
-            <p className={styles.pron}>\ ˈtruː-ˌvōlt \</p>
-          </div>
-          <p className={styles.def}>
-            <em>noun.</em> True voltage. Output that matches the nameplate, at the terminals, for the life of the asset.
-          </p>
         </div>
       </div>
     </section>

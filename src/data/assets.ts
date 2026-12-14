@@ -12,19 +12,43 @@ export const images = {
   /** elementor/thumbs/Logo-white-1-….png (white on transparent; nav renders it black via filter) */
   logoWhite: img('/images/logo-white.png', 154, 42),
 
-  /** 2026/05/Power-Transformers.jpg (Home hero) */
-  heroTransformer: img('/images/power-transformers-alt.jpg', 1280, 853),
+  /** Home hero: real substation power transformer (Wikimedia Commons, ChristianSW, CC0) */
+  heroTransformer: img('/images/real-hero-substation-transformer.jpg', 2400, 1802),
 
   /** Product photography (2026/05 + 2026/06 product uploads) */
   distribution: img('/images/distribution-transformers.jpg', 1280, 853),
-  /** 2026/06/power-transformers.jpg */
-  power: img('/images/power-transformers.jpg', 1280, 853),
-  /** 2026/05/furnance-transformers.jpg */
-  furnace: img('/images/furnace-transformers.jpg', 1280, 853),
-  dry: img('/images/dry-type-transformers.jpg', 1280, 853),
-  auto: img('/images/auto-transformers.jpg', 1280, 853),
-  /** 2026/05/turn-key-solutions.jpg */
-  turnkey: img('/images/turnkey-solutions.jpg', 1280, 853),
+  /** Real photos replacing AI-looking ones (client feedback). Sources and licences: see photoCredits. */
+  /** Unsplash, Gez Xavier Mansfield */
+  power: img('/images/real-power-transformer.jpg', 1500, 2400),
+  /** Pexels, Kateryna Babaieva (steel melt shop) */
+  furnace: img('/images/real-furnace-melt-shop.jpg', 2400, 1600),
+  /** Wikimedia Commons, Rotkaeppchen68, CC BY-SA 3.0 (credited) */
+  dry: img('/images/real-dry-type-cast-resin.jpg', 2400, 1800),
+  /** Unsplash, American Public Power Association */
+  auto: img('/images/real-auto-substation-transformer.jpg', 2400, 1800),
+  /** Unsplash, American Public Power Association */
+  turnkey: img('/images/real-substation-yard.jpg', 2400, 1600),
+
+  /** New product lines (client review, Dec 2026). Earthing, isolation, lighting and saltbath use
+   * stand-in photos (no usable photo of that exact unit); the client can swap in their own later. */
+  /** Pexels, Willians Huerta (rolling mill roller tables) */
+  rollingMill: img('/images/real-rolling-mill.jpg', 2400, 1600),
+  /** Wikimedia Commons, Ordercrazy, CC0 (substation transformer, stand-in) */
+  earthing: img('/images/real-earthing-transformer.jpg', 2400, 1800),
+  /** Wikimedia Commons, Cjp24, CC BY-SA 4.0 (credited; indoor transformer and switchgear, stand-in) */
+  isolation: img('/images/real-isolation-transformer.jpg', 2400, 1800),
+  /** Unsplash, Fahim Junaid (compact package transformer, stand-in) */
+  lighting: img('/images/real-lighting-transformer.jpg', 2400, 1800),
+  /** Pexels, roselino rocha (heat-treatment furnace, stand-in) */
+  saltbath: img('/images/real-saltbath-furnace.jpg', 2400, 1600),
+
+  /** Other equipment (/products) */
+  /** Pexels, Michael Pointner (instrument transformers) */
+  ctpt: img('/images/real-ct-pt.jpg', 2400, 1600),
+  /** Pexels, Shameer Vayalakkad Hydrose (MV switchgear room) */
+  vcb: img('/images/real-vcb-switchgear.jpg', 2400, 1346),
+  /** Wikimedia Commons, Blacky-CS, CC BY-SA 4.0 (credited; busbar trunking) */
+  busduct: img('/images/real-bus-duct.jpg', 2400, 1800),
 
   /** 2026/05/home-1.jpg (NOT the 2026/06 one; see home1Truck) */
   home1: img('/images/home-1.jpg', 1280, 853),
@@ -39,6 +63,14 @@ export const images = {
   /** 2026/05/young-successful-technician-or-repairman-of-industrial-machines.jpg */
   technician: img('/images/technician.jpg', 1280, 853),
   industrialPlantNight: img('/images/industrial-plant-at-night.jpg', 1280, 853),
+
+  /** Home process timeline (real photos) */
+  /** Pexels, Mikael Blomkvist */
+  processConsultation: img('/images/real-process-consultation.jpg', 1600, 2400),
+  /** Wikimedia Commons, Shriram, CC BY-SA 3.0 (credited) */
+  processWinding: img('/images/real-process-coil-winding.jpg', 2400, 1349),
+  /** Wikimedia Commons, Judgefloro, CC0 */
+  processDispatch: img('/images/real-process-dispatch.jpg', 2400, 1800),
 
   /** 2026/06/quality-policy-process-{1-1,3,6,8}.jpg */
   qualityProcess1: img('/images/quality-process-1.jpg', 984, 726),
@@ -118,3 +150,14 @@ export const criticalImages: Record<string, string[]> = Object.fromEntries(
 
 export type ImageKey = keyof typeof images;
 export type LogoKey = keyof typeof logos;
+
+/**
+ * Photos whose licence requires a visible credit (CC BY-SA). Shown in the footer.
+ * CC0 / Pexels / Unsplash images need no credit and are not listed.
+ */
+export const photoCredits = [
+  { author: 'Rotkaeppchen68', licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:Gie%C3%9Fharztransformator_400_kVA.jpg' },
+  { author: 'Shriram', licence: 'CC BY-SA 3.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', source: 'https://commons.wikimedia.org/wiki/File:Engineer_inspecting_the_winding_machine.jpg' },
+  { author: 'Cjp24', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:11-Transformateur_%C3%A9lectrique_et_cellules_de_20_kV.jpg' },
+  { author: 'Blacky-CS', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', source: 'https://commons.wikimedia.org/wiki/File:Sample_busbar_trunking_system.jpg' },
+] as const;

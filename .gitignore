@@ -7,3 +7,7 @@ dist/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# local secrets
+.env
+.env*.local

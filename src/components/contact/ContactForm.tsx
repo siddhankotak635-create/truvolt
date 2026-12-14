@@ -7,13 +7,22 @@ import styles from './ContactForm.module.css';
 type FieldName = 'name' | 'company' | 'email' | 'phone' | 'subject' | 'message';
 type Errors = Partial<Record<FieldName, string>>;
 
-/** The 10 subject options, verbatim from Truvolt Contact.dc.html (first is the empty prompt). */
+/**
+ * The 16 subject options (first is the empty prompt, rendered in the JSX): the 10 from
+ * Truvolt Contact.dc.html, plus the five added transformer lines and the Other equipment enquiry.
+ */
 const SUBJECTS = [
   'Request a proposal: Distribution Transformer',
   'Request a proposal: Power Transformer',
   'Request a proposal: Furnace Duty Transformer',
   'Request a proposal: Dry Type Transformer',
   'Request a proposal: Auto Transformer',
+  'Request a proposal: Rolling Mill Transformer',
+  'Request a proposal: Earthing Transformer',
+  'Request a proposal: Isolation Transformer',
+  'Request a proposal: Lighting Transformer',
+  'Request a proposal: Saltbath Furnace Transformer',
+  'Enquiry: CT & PT, VCB or Bus Duct',
   'Turnkey substation project',
   'Test certificates and documentation',
   'After-sales and service',

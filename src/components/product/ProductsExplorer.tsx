@@ -79,6 +79,8 @@ export function ProductsExplorer() {
   const [active, setActive] = useState<ProductKey>(DEFAULT_PRODUCT);
   const [mode, setMode] = useState<'intro' | 'swap'>('intro');
   const activeRef = useRef(active);
+  /** The page opened on a product hash (/products#power, or /products/power via ?type=). */
+  const deepLinkRef = useRef(false);
   /** Product a running fade-out will swap to; null when no swap is pending. */
   const pendingRef = useRef<ProductKey | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -135,6 +137,7 @@ export function ProductsExplorer() {
       history.replaceState(history.state, '', `${location.pathname}${isProductKey(type) ? `#${type}` : location.hash}`);
     }
     const key = keyFromHash();
+    deepLinkRef.current = isProductKey(decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase());
     if (key !== activeRef.current) {
       activeRef.current = key;
       setActive(key);
@@ -182,10 +185,26 @@ export function ProductsExplorer() {
 
   const p = getProduct(active)!;
 
-  // The server title stays "Products"; after a switch the tab title follows the product.
+  // The server title stays "Products" on a bare /products; after a switch, or when the page
+  // opened on a product deep link, the tab title follows the product.
   useEffect(() => {
-    if (mode === 'swap') document.title = `${p.title}${TITLE_SUFFIX}`;
-  }, [mode, p.title]);
+    // Skip the first commit's stale product (the layout effect has already picked the hash's).
+    if (!(mode === 'swap' || deepLinkRef.current) || p.key !== activeRef.current) return;
+    const want = `${p.title}${TITLE_SUFFIX}`;
+    document.title = want;
+    if (mode === 'swap') return;
+    // Deep link: Next commits the route metadata <title> ("Products") just after hydration,
+    // over this one. Put the product title back if the head changes in the first moments.
+    const mo = new MutationObserver(() => {
+      if (document.title !== want) document.title = want;
+    });
+    mo.observe(document.head, { subtree: true, childList: true, characterData: true });
+    const stop = window.setTimeout(() => mo.disconnect(), 2500);
+    return () => {
+      mo.disconnect();
+      clearTimeout(stop);
+    };
+  }, [mode, p.key, p.title]);
 
   return (
     <>

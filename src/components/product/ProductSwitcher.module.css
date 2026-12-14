@@ -17,14 +17,20 @@
 :global(html.tv-initial) .subnav { opacity: 1 !important; visibility: visible !important; }
 @keyframes subnav-settle { to { transform: none; } }
 
+/* Eleven tabs. Desktop (>=1100): one row inside the content width; the pill padding and gap
+ * tighten with the viewport so the row fits from 1100px up. The radius is a fixed 30px rather
+ * than 999: a full pill on one row (it clamps to half the height, 44px pills on touch included),
+ * but if the row ever wraps (large user font size) it becomes a rounded box that does not clip
+ * the corner pills.
+ * Below 1100: a single horizontal scroll row; the active pill is scrolled into view. */
 .row {
   display: flex;
-  gap: 6px;
+  gap: clamp(4px, calc(.59vw - 2.5px), 6px);
   flex-wrap: wrap;
   width: max-content;
   max-width: 100%;
   padding: 6px;
-  border-radius: var(--tv-r-pill);
+  border-radius: 30px;
   background: rgba(220, 231, 243, .8); /* in flow over the flat page background: no backdrop blur needed */
   border: 1px solid var(--tv-line-08);
 }
@@ -34,7 +40,7 @@
   align-items: center;
   font-size: 13px;
   font-weight: 600;
-  padding: 9px 14px;
+  padding: 9px clamp(12px, calc(.59vw + 5.5px), 14px);
   border-radius: var(--tv-r-pill);
   color: var(--tv-ink);
   background: transparent;
@@ -45,14 +51,18 @@
 .row .on,
 .row .on:hover { background: var(--tv-ink); color: var(--tv-bg); }
 
+/* Touch screens at desktop widths (large tablets in landscape): 44px tap targets. */
+@media (min-width: 1100px) and (pointer: coarse) {
+  .pill { min-height: 44px; }
+}
+
 @media (max-width: 1099px) {
   .subnav { padding-top: 92px; }
-}
-@media (max-width: 767px) {
-  .subnav { padding-top: 88px; }
   .row {
     flex-wrap: nowrap;
     width: auto;
+    gap: 6px;
+    border-radius: var(--tv-r-pill);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -60,4 +70,7 @@
   }
   .row::-webkit-scrollbar { display: none; }
   .pill { min-height: 44px; padding: 0 16px; flex: none; }
+}
+@media (max-width: 767px) {
+  .subnav { padding-top: 88px; }
 }

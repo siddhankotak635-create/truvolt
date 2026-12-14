@@ -259,6 +259,15 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       const r = b.getBoundingClientRect();
       gsap.set(fill, { x: e.clientX - r.left, y: e.clientY - r.top });
     };
+    /** Scale that lets the 20px fill circle, centred on the pointer, cover the farthest corner of
+     *  the button, so wide (full-width) buttons fill completely. Never below the original 30. */
+    const coverScale = (b: HTMLElement, e: PointerEvent) => {
+      const r = b.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const reach = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+      return Math.max(30, (reach / 10) * 1.08);
+    };
     const arrowOf = (el: Element) =>
       Array.from(el.children).find(
         (c) => c.tagName === 'SPAN' && (c.hasAttribute('data-tv-arrow') || c.textContent?.trim() === '→'),
@@ -284,7 +293,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         if (reduced) return;
         const fill = ensureFill(b);
         place(b, fill, e);
-        gsap.to(fill, { scale: 30, duration: 0.6, ease: 'power3.out', overwrite: true });
+        gsap.to(fill, { scale: coverScale(b, e), duration: 0.6, ease: 'power3.out', overwrite: true });
         follow = { b, x: gsap.quickTo(b, 'x', { duration: 0.4 }), y: gsap.quickTo(b, 'y', { duration: 0.4 }), box: null };
       }
     };
@@ -321,8 +330,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       // current (offset) position, read from GSAP's cache instead of layout.
       const cx = f.box.left + (Number(gsap.getProperty(f.b, 'x')) || 0) + f.box.width / 2;
       const cy = f.box.top + (Number(gsap.getProperty(f.b, 'y')) || 0) + f.box.height / 2;
-      f.x((e.clientX - cx) * 0.25);
-      f.y((e.clientY - cy) * 0.35);
+      // .25 / .35 of the pointer offset, capped so wide (full-width) buttons drift no further than
+      // a normal-size button does (~22px across, ~10px up/down); small buttons are unchanged.
+      const kx = Math.min(0.25, 22 / Math.max(1, f.box.width / 2));
+      const ky = Math.min(0.35, 10 / Math.max(1, f.box.height / 2));
+      f.x((e.clientX - cx) * kx);
+      f.y((e.clientY - cy) * ky);
     };
     document.addEventListener('pointerover', onOver, { passive: true });
     document.addEventListener('pointerout', onOut, { passive: true });

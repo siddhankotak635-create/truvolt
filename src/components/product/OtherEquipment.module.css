@@ -1,0 +1,153 @@
+/* Other equipment (/products, below the explorer): head + 3 white cards on --tv-bg. */
+.section {
+  max-width: var(--tv-container);
+  margin: 0 auto;
+  padding: 0 var(--tv-gutter) 140px;
+  scroll-margin-top: 100px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--tv-gap);
+  align-items: end;
+  padding-top: 40px;
+  margin-bottom: 40px;
+  border-top: 1px solid var(--tv-line-18);
+}
+.heading { grid-column: 1 / span 7; }
+.section .eyebrow { margin: 0 0 20px; }
+.title {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 50px);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.intro {
+  grid-column: 9 / span 4;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--tv-text);
+  max-width: 44ch;
+}
+
+/* Global ul[class] reset beats a single class: keep the list selector specific. */
+.section .grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+/* The <li> carries the reveal (GSAP leaves an inline transform on it); the card inside lifts on hover. */
+.item { display: flex; min-width: 0; }
+
+.card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--tv-r-24);
+  background: #fff;
+  border: 1px solid var(--tv-line-08);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .4s, border-color .4s, box-shadow .4s;
+}
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--tv-placeholder);
+}
+.img { object-fit: cover; transition: transform .8s var(--tv-ease); }
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 26px 28px 22px;
+}
+.cardTitle {
+  margin: 0;
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+.copy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tv-text);
+  max-width: 40ch;
+}
+.link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tv-ink);
+}
+.link > span[aria-hidden] { display: inline-block; }
+/* Stretched hit area: the whole card opens the enquiry. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Touch: a tapped link keeps its ink label (not the global a:hover accent). */
+@media (hover: none) {
+  .card .link:hover { color: var(--tv-ink); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--tv-line-25);
+    box-shadow: var(--tv-shadow-card-hover);
+  }
+  .card:hover .img { transform: scale(1.06); }
+  .card:hover .link { color: var(--tv-accent); }
+}
+
+/* Tablet: two columns; the third card spans both, photo left and copy right, so the
+ * photo stays the same size as the two above it. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .section .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item:last-child { grid-column: 1 / -1; }
+  .item:last-child .card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  /* Copy block centred beside the photo (the link follows the copy instead of sinking to the bottom). */
+  .item:last-child .body { padding: 28px 28px 28px 12px; justify-content: center; }
+  .item:last-child .link { margin-top: 4px; }
+}
+@media (max-width: 1099px) {
+  .section { padding-bottom: var(--tv-section); }
+  .heading, .intro { grid-column: 1 / -1; }
+  .head { row-gap: 20px; }
+}
+@media (max-width: 767px) {
+  .head { padding-top: 32px; margin-bottom: 28px; }
+  .section .grid { grid-template-columns: 1fr; }
+  .card { border-radius: var(--tv-r-20); }
+  .body { padding: 22px 20px 16px; }
+  .cardTitle { font-size: 24px; }
+  .copy { font-size: 15px; }
+}

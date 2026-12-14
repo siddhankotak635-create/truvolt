@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { PRODUCTS, productHref, type ProductKey } from '@/data/products';
-import { afterReveal, useTvMotion } from '@/lib/motion';
+import { afterReveal, isReduced, useTvMotion } from '@/lib/motion';
 import styles from './ProductSwitcher.module.css';
 
 export const PRODUCT_PANEL_ID = 'product-panel';
@@ -28,12 +28,22 @@ export function ProductSwitcher({ active, onSelect }: { active: ProductKey; onSe
     afterReveal(gsap.fromTo(scope, { y: -16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power4.out', delay: 0.1 }));
   });
 
+  // Keep the active pill centred in the scrolling row (below 1100px, eleven tabs never fit).
+  // Placement on mount (incl. a deep link, which re-runs this in the same task) is instant; later
+  // switches glide, armed after the first frame (instant under reduced motion).
+  const glideRef = useRef(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => (glideRef.current = true));
+    return () => cancelAnimationFrame(id);
+  }, []);
   useEffect(() => {
     const row = rowRef.current;
     if (!row || row.scrollWidth <= row.clientWidth) return;
     const pill = row.querySelector<HTMLElement>('[aria-selected="true"]');
     if (!pill) return;
-    row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2;
+    const offset = pill.getBoundingClientRect().left - row.getBoundingClientRect().left - row.clientLeft;
+    const left = row.scrollLeft + offset - (row.clientWidth - pill.offsetWidth) / 2;
+    row.scrollTo({ left, behavior: glideRef.current && !isReduced() ? 'smooth' : 'auto' });
   }, [active]);
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {

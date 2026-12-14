@@ -172,7 +172,20 @@
   transition: background-color .3s, color .3s;
 }
 .nav .cta > span:last-child { color: var(--p-cap-arrow); transition: color .3s; }
-.nav .cta:hover, .nav .cta:hover > span:last-child { color: #fff; box-shadow: none; }
+/* The cap is a segment of the pill (square, clipped by its rounded end), so the magnet's
+ * pointer-follow would slide it over the phone cell and open a seam at the pill's end. Pin it:
+ * the fill sweep (child) and the arrow nudge still run. */
+.nav .cta { transform: none !important; }
+.nav .cta:hover { box-shadow: none; }
+/* Real hover only: on touch a tapped cap would keep a white label and arrow (the header stays
+ * mounted across routes). */
+@media (hover: hover) {
+  .nav .cta:hover, .nav .cta:hover > span:last-child { color: #fff; }
+}
+@media (hover: none) {
+  .nav .cta:hover { color: var(--p-cap-fg); }
+  .nav .cta:hover > span:last-child { color: var(--p-cap-arrow); }
+}
 /* on the accent cap the fill sweeps in the light accent, so the label turns ink */
 .dark .cta { --tv-magnet-fill: var(--tv-accent-light); }
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {

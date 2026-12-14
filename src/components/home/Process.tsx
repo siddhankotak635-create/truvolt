@@ -8,7 +8,7 @@ const STEPS: { label: string; title: string; copy: string; image: ImageAsset }[]
     label: 'Day 0 · Enquiry received',
     title: 'Technical Consultation',
     copy: 'Rating, voltage class, application and site conditions. Our engineers assess the requirement in detail before anything is drawn.',
-    image: images.technician,
+    image: images.processConsultation,
   },
   {
     label: 'Day 2 to 3 · Proposal issued',
@@ -20,13 +20,13 @@ const STEPS: { label: string; title: string; copy: string; image: ImageAsset }[]
     label: 'Works, Kolkata · Core, windings, tank',
     title: 'Manufacturing & Inspection',
     copy: 'In-house build with stage-wise inspection at every milestone and full material traceability under our ISO-certified QMS.',
-    image: images.home1,
+    image: images.processWinding,
   },
   {
     label: 'Site · Energised',
     title: 'Testing, Dispatch & Commissioning',
     copy: 'Routine and type tests per IS / IEC, then site installation, commissioning and performance validation with after-sales support.',
-    image: images.homeLast,
+    image: images.processDispatch,
   },
 ];
 

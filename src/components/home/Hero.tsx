@@ -54,7 +54,7 @@ export function Hero() {
       <div data-tv-hero-media="" className={styles.media}>
         <Image
           src={images.heroTransformer.src}
-          alt="Truvolt power transformer in the test bay"
+          alt="Power transformer at a substation"
           fill
           priority
           sizes="100vw"

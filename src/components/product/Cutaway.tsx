@@ -45,9 +45,11 @@ const DRY: Step[] = [
   },
 ];
 
-/** Products that get the cutaway (turnkey has none). */
+/** Products that get the cutaway: the original transformer lines. Turnkey and the five lines added
+ * after the client review (no construction detail supplied) have none. */
+const WITH_CUTAWAY: ReadonlySet<ProductKey> = new Set<ProductKey>(['distribution', 'power', 'furnace', 'dry', 'auto']);
 export function hasCutaway(key: ProductKey): boolean {
-  return key !== 'turnkey';
+  return WITH_CUTAWAY.has(key);
 }
 
 /**

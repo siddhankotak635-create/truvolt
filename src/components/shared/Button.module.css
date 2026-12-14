@@ -36,17 +36,24 @@
 
 /* variants (mockup style + style-hover) */
 .dark { background: var(--tv-ink); color: var(--tv-bg); }
-.dark:hover { color: #fff; box-shadow: var(--tv-glow-cta); }
-
 .light { background: var(--tv-bg); color: var(--tv-ink); }
-.light:hover { color: var(--tv-ink); transform: translateY(-1px); box-shadow: var(--tv-glow-light); }
-
 .outline { background: transparent; color: var(--tv-ink); border: 1px solid var(--tv-line-25); }
-.outline:hover { color: var(--tv-ink); border-color: var(--tv-ink); background: rgba(22, 24, 25, .05); transform: translateY(-1px); }
-
 /* outline for dark surfaces */
 .outlineLight { background: transparent; color: var(--tv-bg); border: 1px solid var(--tv-dline-25); }
-.outlineLight:hover { color: var(--tv-bg); border-color: var(--tv-bg); background: rgba(220, 231, 243, .06); transform: translateY(-1px); }
+
+/* Hover only where a real hover exists. On touch screens a tap sets :hover and it sticks until
+ * the next tap elsewhere, which left the lift, glow and outline tint stuck on a tapped button. */
+@media (hover: hover) {
+  .dark:hover { color: #fff; box-shadow: var(--tv-glow-cta); }
+  .light:hover { color: var(--tv-ink); transform: translateY(-1px); box-shadow: var(--tv-glow-light); }
+  .outline:hover { color: var(--tv-ink); border-color: var(--tv-ink); background: rgba(22, 24, 25, .05); transform: translateY(-1px); }
+  .outlineLight:hover { color: var(--tv-bg); border-color: var(--tv-bg); background: rgba(220, 231, 243, .06); transform: translateY(-1px); }
+}
+/* Touch: a tapped link button keeps its own label colour (not the global a:hover accent). */
+@media (hover: none) {
+  .dark:hover, .outlineLight:hover { color: var(--tv-bg); }
+  .light:hover, .outline:hover { color: var(--tv-ink); }
+}
 
 .block { width: 100%; }
 

@@ -17,7 +17,7 @@ export function Range() {
             A Complete Range of Transformer Solutions
           </h2>
           <p data-tv-reveal="" className={styles.count}>
-            06 product lines
+            {String(CARDS.length).padStart(2, '0')} product lines
           </p>
         </div>
         <div data-tv-hscroll-track="" className={styles.track}>

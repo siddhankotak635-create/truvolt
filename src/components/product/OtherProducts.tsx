@@ -4,7 +4,7 @@ import { CARDS, type ProductKey } from '@/data/products';
 import styles from './OtherProducts.module.css';
 
 /**
- * "Also in the Range": the five other product lines as shared ProductCards.
+ * "Also in the Range": every other product line as a shared ProductCard.
  * Each card links to /products#key; ProductsExplorer catches the click and
  * switches the product in place.
  */
@@ -16,7 +16,7 @@ export function OtherProducts({ current }: { current: ProductKey }) {
           Also in the Range
         </h2>
         <Link data-tv-reveal="" href="/#range" className={styles.all}>
-          All six lines <span aria-hidden="true">→</span>
+          All product lines <span aria-hidden="true">→</span>
         </Link>
       </div>
       <ul className={styles.grid}>
@@ -25,7 +25,7 @@ export function OtherProducts({ current }: { current: ProductKey }) {
             <ProductCard
               product={c}
               className={styles.card}
-              sizes="(min-width: 1100px) 20vw, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 2400px) 400px, (min-width: 1100px) 19vw, (min-width: 952px) 400px, (min-width: 768px) 42vw, (min-width: 436px) 340px, 78vw"
             />
           </li>
         ))}
