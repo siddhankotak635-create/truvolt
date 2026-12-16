@@ -7,7 +7,7 @@ import { contact, footer } from '@/data/site';
 import { FooterDoodle } from './FooterDoodle';
 import styles from './Footer.module.css';
 
-/** Site footer, verbatim from the mockups (dark, radius 40 40 0 0). */
+/** Site footer (dark, radius 40 40 0 0). */
 export function Footer() {
   return (
     <footer className={`${styles.footer} tv-dark`}>
@@ -60,32 +60,20 @@ export function Footer() {
                 {p.label}
               </a>
             ))}
-            <a href={contact.linkedin} className={styles.link}>
-              LinkedIn
-            </a>
           </div>
         </div>
-        <div className={styles.bottom}>
-          <span>{footer.copyright}</span>
-          <span className={styles.legal}>
-            {footer.legal.map((l) => (
-              <a key={l} href="#" className={styles.legalLink}>
-                {l}
-              </a>
-            ))}
-          </span>
-        </div>
+        <p className={styles.copyright}>{footer.copyright}</p>
         {/* Each credit carries its own licence: "author (licence)", author → file page, licence → deed. */}
         <p className={styles.credits}>
           Some photos via Wikimedia Commons:{' '}
           {photoCredits.map((c, i) => (
             <Fragment key={c.source}>
               <span className={styles.credit}>
-                <a href={c.source} target="_blank" rel="noopener noreferrer" className={styles.legalLink}>
+                <a href={c.source} target="_blank" rel="noopener noreferrer" className={styles.creditLink}>
                   {c.author}
                 </a>{' '}
                 (
-                <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className={styles.legalLink}>
+                <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" className={styles.creditLink}>
                   {c.licence}
                 </a>
                 )

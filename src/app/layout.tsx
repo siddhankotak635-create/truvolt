@@ -6,6 +6,7 @@ import { sans, mono } from './fonts';
 import { Header } from '@/components/shared/Header';
 import { Footer } from '@/components/shared/Footer';
 import { PageTransition } from '@/components/shared/PageTransition';
+import { TabIcon } from '@/components/shared/TabIcon';
 import { MotionProvider } from '@/lib/motion';
 
 export const metadata: Metadata = {
@@ -16,7 +17,13 @@ export const metadata: Metadata = {
   },
   description:
     'Power, distribution and furnace-duty transformers from 25 kVA to 36 MVA, up to 66 kV. Designed, tested and commissioned in Kolkata since 1970.',
-  icons: { icon: '/favicon.svg' },
+  // The SVG link is the one TabIcon swaps; the .ico is for browsers without SVG icon support.
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/transformer-icon.svg', type: 'image/svg+xml' },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
@@ -35,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>
       <body>
+        <TabIcon />
         <a className="skip-link" href="#main" data-native="">
           Skip to content
         </a>

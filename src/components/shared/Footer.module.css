@@ -66,18 +66,13 @@
   font-size: 12px;
   color: var(--tv-on-dark-muted);
 }
-.bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 64px;
+.copyright {
+  margin: 64px 0 0;
   font-family: var(--tv-mono);
   font-size: 12px;
   color: var(--tv-on-dark-muted);
 }
-.legal { display: flex; gap: 24px; }
-.legalLink:hover { color: var(--tv-accent-light); }
+.creditLink:hover { color: var(--tv-accent-light); }
 .credits {
   margin: 14px 0 0;
   font-family: var(--tv-mono);
@@ -101,20 +96,16 @@
     padding-top: 32px;
   }
   .wide { grid-column: 1 / -1; }
-  .bottom { margin-top: 40px; flex-direction: column; }
+  .copyright { margin-top: 40px; }
 }
 /* Tap-friendly 44px rows on phones and on touch screens at any width (tablets: the Products
  * column alone is eleven links). */
 @media (max-width: 767px), (pointer: coarse) {
   .col { gap: 0; }
   .label { margin-bottom: 6px; }
-  .link, .legalLink {
+  .link, .creditLink {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
-}
-/* Touch tablets: the bottom row stays horizontal, so centre the copyright on the 44px legal links. */
-@media (min-width: 768px) and (pointer: coarse) {
-  .bottom { align-items: center; }
 }

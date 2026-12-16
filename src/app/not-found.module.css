@@ -1,15 +1,246 @@
-.hero { padding: 170px 0 80px; }
+/* 404: a single-line diagram. Desktop and tablet run the busbar left to right with the feeders
+ * dropping from it; on phones the busbar runs down the left edge and each feeder is a row.
+ * The finished drawing is the default state; the draw-on is CSS only and skipped under reduced
+ * motion. Labels are never hidden, so the page can be used from the first paint. */
+.hero {
+  --w: 3px;                                  /* conductor thickness */
+  --ring: 49px;                              /* odd, like --row: keeps the 3px lines on whole pixels */
+  --lap: 17px;                               /* overlap of the two windings */
+  --bus: calc((var(--ring) - var(--w)) / 2); /* busbar offset: level with the ring centres */
+  --lead-in: clamp(24px, 4vw, 80px);         /* rings to first feeder */
+  --drop: clamp(132px, 21svh, 220px);        /* feeder length */
+  --dead: #8494a5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(56px, 8svh, 120px);
+  min-height: min(100svh, 1100px);
+  padding: 170px 0 clamp(48px, 7svh, 88px);
+  overflow-x: clip;
+}
 .grid { align-items: end; }
 .copy { grid-column: 1 / span 8; }
 .eyebrow { margin-bottom: 28px; }
-.title { max-width: 14ch; }
-.aside { grid-column: 9 / span 4; font-size: var(--tv-lead); line-height: 1.5; color: var(--tv-text); }
+.title { max-width: 10ch; }
+.aside {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  font-size: var(--tv-lead);
+  line-height: 1.5;
+  color: var(--tv-text);
+}
+.aside p { max-width: 34ch; }
 
-@media (max-width: 1099px) {
-  .hero { padding: 140px 0 64px; }
-  .copy, .aside { grid-column: 1 / -1; }
+/* ---- supply, transformer, busbar ---- */
+.diagram { position: relative; }
+.incomer {
+  position: absolute;
+  right: 100%;
+  top: var(--bus);
+  width: 50vw;
+  height: var(--w);
+  background: var(--tv-accent);
+  transform-origin: left;
 }
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ring);
+  height: var(--ring);
+  fill: none;
+  stroke: var(--tv-accent);
+  stroke-width: 3;
+}
+.ring circle { stroke-dasharray: 1; }
+.ring + .ring { left: calc(var(--ring) - var(--lap)); }
+.feeders {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0 0 0 calc(2 * var(--ring) - var(--lap) + var(--lead-in));
+}
+.feeders::before {
+  content: '';
+  position: absolute;
+  top: var(--bus);
+  left: calc(-1 * var(--lead-in));
+  right: calc(100% / 6 - 2px);              /* ends inside the last feeder's line */
+  height: var(--w);
+  background: var(--tv-accent);
+  transform-origin: left;
+}
+
+/* ---- feeders ---- */
+.feeder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: calc(var(--bus) + var(--drop) + 14px) 16px 4px 0;
+}
+.drop {
+  position: absolute;
+  left: 0;
+  top: var(--bus);
+  width: var(--w);
+  height: var(--drop);
+}
+.line { position: absolute; inset: 0; background: var(--tv-accent); transform-origin: top; }
+.breaker {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  background: var(--tv-accent);
+}
+.pulse {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: var(--tv-white);
+  border: 3px solid var(--tv-accent);
+  opacity: 0;
+}
+.label {
+  font-size: clamp(19px, 1.9vw, 32px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  transition: color .25s;
+}
+.note { font-size: 15px; line-height: 1.35; color: var(--tv-text-muted); max-width: 18ch; }
+a.feeder:hover .label { color: var(--tv-accent); }
+
+/* ---- the open feeder ---- */
+.stub, .blade, .tail { position: absolute; left: 0; width: var(--w); }
+.stub { top: 0; height: 26%; background: var(--tv-accent); }
+.blade {
+  top: 26%;
+  height: 32%;
+  background: var(--tv-ink);
+  transform-origin: 50% 100%;
+  transform: rotate(34deg);
+}
+.tail { top: 58%; bottom: 0; background: var(--dead); }
+/* contacts */
+.stub::after, .tail::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+}
+.stub::after { top: 100%; background: var(--tv-accent); }
+.tail::before { top: 0; background: var(--tv-ink); }
+.path {
+  font-family: var(--tv-mono);
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.35;
+  color: var(--tv-text);
+  overflow-wrap: anywhere;
+}
+
+/* ---- phones: busbar down the left, feeders as rows ---- */
 @media (max-width: 767px) {
-  .hero { padding: 120px 0 48px; }
+  .hero {
+    --ring: 41px;
+    --lap: 14px;
+    --lead-in: 14px;
+    --drop: 56px;
+    --row: 73px;
+    justify-content: flex-start;
+    gap: 44px;
+    min-height: 0;
+    padding: 120px 0 56px;
+  }
+  .copy, .aside { grid-column: 1 / -1; }
   .eyebrow { margin-bottom: 20px; }
+  .aside { margin-top: 8px; gap: 20px; }
+
+  .ring + .ring { left: 0; top: calc(var(--ring) - var(--lap)); }
+  .feeders { display: block; margin: 0; }
+  /* two classes: the global ul[class] reset zeroes padding */
+  .diagram .feeders { padding-top: calc(2 * var(--ring) - var(--lap) + var(--lead-in)); }
+  .feeders::before {
+    left: var(--bus);
+    right: auto;
+    top: calc(2 * var(--ring) - var(--lap));
+    bottom: calc((var(--row) - var(--w)) / 2);
+    width: var(--w);
+    height: auto;
+    transform-origin: top;
+  }
+  .feeder {
+    justify-content: center;
+    gap: 3px;
+    height: var(--row);
+    padding: 0 0 0 calc(var(--bus) + var(--drop) + 14px);
+  }
+  .drop { left: var(--bus); top: calc((var(--row) - var(--w)) / 2); width: var(--drop); height: var(--w); }
+  .line { transform-origin: left; }
+  .breaker { left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+  .pulse { left: 0; top: 50%; }
+  .label { font-size: 22px; }
+  .note { max-width: none; }
+
+  .stub, .blade, .tail { top: 0; bottom: auto; height: var(--w); }
+  .stub { left: 0; width: 24%; }
+  .blade { left: 24%; width: 44%; transform-origin: 100% 50%; transform: rotate(32deg); }
+  .tail { left: 68%; width: 32%; }
+  .stub::after { left: 100%; top: 50%; }
+  .tail::before { left: 0; top: 50%; }
+  .path { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero { min-height: 0; padding-top: 150px; }
+  .copy { grid-column: 1 / span 7; }
+  .aside { grid-column: 8 / span 5; }
+  .note { font-size: 14px; }
+}
+
+/* ---- energise: supply, transformer, busbar, feeders in turn, then the dead line's switch opens ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .incomer { animation: growX .3s linear both; }
+  .ring circle { animation: wind .5s .25s ease-in-out both; }
+  .ring + .ring circle { animation-delay: .45s; }
+  .feeders::before { animation: growX .7s .85s linear both; }
+  .line { animation: growY .3s calc(.9s + var(--i) * .11s) linear both; }
+  .dead .drop { animation: reach .3s calc(.9s + var(--i) * .11s) linear both; }
+  .breaker { animation: close .25s calc(1.02s + var(--i) * .11s) var(--tv-ease) both; }
+  .blade { animation: trip .55s 2.1s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .tail, .tail::before { animation: die .4s 2.1s linear both; }
+
+  a.feeder:hover .pulse, a.feeder:focus-visible .pulse { animation: flow .6s cubic-bezier(.4, 0, .3, 1); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .feeders::before { animation-name: growY; }
+  .line { animation-name: growX; }
+  .dead .drop { animation-name: reachRow; }
+  .blade { animation-name: tripRow; }
+  a.feeder:hover .pulse, a.feeder:focus-visible .pulse { animation-name: flowRow; }
+}
+@keyframes growX { from { transform: scaleX(0); } }
+@keyframes growY { from { transform: scaleY(0); } }
+/* the open feeder is drawn whole, so it is uncovered rather than stretched (the margins leave room for the blade) */
+@keyframes reach { from { clip-path: inset(0 -90px 100% -20px); } to { clip-path: inset(-20px -90px -20px -20px); } }
+@keyframes reachRow { from { clip-path: inset(-40px 100% -20px 0); } to { clip-path: inset(-40px -20px -20px -20px); } }
+@keyframes wind { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes close { from { transform: scale(0); } }
+@keyframes trip { from { transform: rotate(0); background: var(--tv-accent); } }
+@keyframes tripRow { from { transform: rotate(0); background: var(--tv-accent); } }
+@keyframes die { from { background: var(--tv-accent); } }
+@keyframes flow { 0% { top: 0; opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@keyframes flowRow { 0% { left: 0; opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }

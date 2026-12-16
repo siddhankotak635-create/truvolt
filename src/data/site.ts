@@ -26,8 +26,6 @@ export const contact = {
   phonesShort: '+91 33 2236 0314 / 0316',
   addressLines: ['Wellington Apartment', '29/1 Nirmal Chandra Street', 'Kolkata 700012, India'],
   gstin: '19AABCT1433A1ZW',
-  /** The mockup links LinkedIn to "#"; no URL is known yet. */
-  linkedin: '#',
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -63,7 +61,6 @@ export const footer = {
     { label: 'Lighting', href: productHref('lighting') },
     { label: 'Saltbath', href: productHref('saltbath') },
   ] as NavItem[],
-  legal: ['Terms', 'Privacy', 'Cookies'],
   copyright: '© 2026 Truvolt Engineering Co. Pvt. Ltd.',
 } as const;
 
