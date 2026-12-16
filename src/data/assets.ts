@@ -12,8 +12,10 @@ export const images = {
   /** elementor/thumbs/Logo-white-1-….png (white on transparent; nav renders it black via filter) */
   logoWhite: img('/images/logo-white.png', 154, 42),
 
-  /** Home hero: real substation power transformer (Wikimedia Commons, ChristianSW, CC0) */
-  heroTransformer: img('/images/real-hero-substation-transformer.jpg', 2400, 1802),
+  /** Home hero: real substation power transformer (Wikimedia Commons, ChristianSW, CC0).
+   *  The grade (saturate .85, contrast 1.05) is baked into the file, so no CSS filter is needed
+   *  on a full-screen photo that is re-clipped while scrolling. */
+  heroTransformer: img('/images/real-hero-substation-transformer-graded.jpg', 2400, 1802),
 
   /** Product photography (2026/05 + 2026/06 product uploads) */
   distribution: img('/images/distribution-transformers.jpg', 1280, 853),

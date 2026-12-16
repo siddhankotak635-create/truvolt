@@ -109,7 +109,6 @@
 @keyframes heroSettle { to { transform: none; } }
 .img {
   object-fit: cover;
-  filter: saturate(.85) contrast(1.05);
   animation: heroKenburns 18s ease-in-out infinite alternate;
 }
 /* local copy of global tv-kenburns (module keyframe names are scoped). The drift is 2% of the

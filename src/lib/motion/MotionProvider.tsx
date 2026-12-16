@@ -140,7 +140,8 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   /* ---- Lenis + ticker (layout effect: must exist before any page setup runs) ---- */
   useIsoLayoutEffect(() => {
     if (isReduced()) return;
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    // .09 lagged noticeably behind the wheel; .13 keeps the glide but follows the hand.
+    const lenis = new Lenis({ lerp: 0.13, smoothWheel: true });
     motionState.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (t: number) => lenis.raf(t * 1000);

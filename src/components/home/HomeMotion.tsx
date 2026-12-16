@@ -486,11 +486,13 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           const s = Math.max(w / g.iw, h / g.ih) / Math.max(W / g.iw, SVH / g.ih); // window cover / frame cover
           heroImg.style.translate = `0px ${ty.toFixed(2)}px`;
           heroImg.style.scale = s.toFixed(5);
-          // Ken Burns drifts by a % of the photo's own height: keep it a % of the window's.
-          const kb = h / s / 100;
-          if (Math.abs(kb - g.kb) > 0.01) {
-            g.kb = kb;
-            heroImg.style.setProperty('--kb-u', kb.toFixed(3) + 'px');
+          // Ken Burns drifts by a % of the photo's height. Set once per measure, from the strip
+          // (p = 0): changing it every scrubbed frame restarted the keyframes' style work, and
+          // the difference (a few px over 18s) is not visible while the window grows.
+          if (g.kb < 0) {
+            const s0 = Math.max(g.content / g.iw, (0.26 * SVH) / g.ih) / Math.max(W / g.iw, SVH / g.ih);
+            g.kb = (0.26 * SVH) / s0 / 100;
+            heroImg.style.setProperty('--kb-u', g.kb.toFixed(3) + 'px');
           }
         }
         if (heroShade) {
@@ -504,6 +506,37 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           heroCaption.style.bottom = (b + g.cap.b).toFixed(2) + 'px';
         }
       };
+      // The slow zoom (Ken Burns) redraws the full-screen photo every frame, which is what made
+      // the hero stutter while scrolling. Run it only while the page is still: on the first
+      // scroll frame the photo keeps its current zoom as a plain transform (no animation), and
+      // when scrolling stops the animation carries on from the same point.
+      let kbTime = 0;
+      let kbFrozen = false;
+      const freezeZoom = () => {
+        if (!heroImg || kbFrozen) return;
+        const anim = heroImg.getAnimations?.()[0];
+        if (!anim) return;
+        // currentTime does not include the negative delay set by an earlier resume: add it back.
+        kbTime = (Number(anim.currentTime) || 0) - (anim.effect?.getTiming().delay ?? 0);
+        const t = getComputedStyle(heroImg).transform;
+        heroImg.style.transform = t === 'none' ? '' : t;
+        heroImg.style.animation = 'none';
+        kbFrozen = true;
+      };
+      const resumeZoom = () => {
+        if (!heroImg || !kbFrozen) return;
+        if (hero.getBoundingClientRect().bottom <= 0) return; // off screen: stay still
+        heroImg.style.animation = '';
+        heroImg.style.animationDelay = `-${Math.round(kbTime)}ms`;
+        heroImg.style.transform = '';
+        kbFrozen = false;
+      };
+      ST.addEventListener('scrollStart', freezeZoom);
+      ST.addEventListener('scrollEnd', resumeZoom);
+      cleanups.push(() => {
+        ST.removeEventListener('scrollStart', freezeZoom);
+        ST.removeEventListener('scrollEnd', resumeZoom);
+      });
       measure();
       // The card's full-screen layout (the tween's end state); the window starts as the strip.
       gsap.set(heroMedia, { width: '100%', height: '100%', bottom: 0, borderRadius: 0 });
@@ -526,7 +559,9 @@ export function HomeMotion({ children }: { children: ReactNode }) {
         scrollTrigger: {
           trigger: hero,
           start: 'top top',
-          end: '+=160%',
+          // Distance to scroll through the expansion. 160% of a screen felt slow, above all on
+          // phones where it meant two full swipes before the page moved on.
+          end: () => '+=' + (window.matchMedia(BP.mobile).matches ? 70 : 110) + '%',
           pin: true,
           scrub: 0.25,
           anticipatePin: 1,
