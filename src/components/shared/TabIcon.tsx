@@ -3,43 +3,40 @@
 import { useEffect } from 'react';
 
 /**
- * Browser-tab icon: a transformer that is energised while the visitor is on this tab and
- * switched off while they are on another one. Coming back plays one short power-up (the three
- * phases light in turn, then the cooling fins), then the icon stays steady.
+ * Browser-tab icon: the round mark from the Truvolt logo (T with lightning across its bar),
+ * energised while the visitor is on this tab and switched off while they are on another one.
+ * Coming back plays one short strike (the bolt runs across, the T lights), then it stays steady.
  *
+ * Simplified for 16px: the "e" and "c" letters are left out and the lightning is a single bolt.
  * The energised icon is the static file in /public (also used by search results, bookmarks and
  * browsers that cannot swap icons). The other frames are inline, so a swap never waits on the
- * network. Drawn on a 2-unit grid: every edge lands on a whole pixel at 16px.
+ * network.
  */
-const ICON_ON = '/transformer-icon.svg';
+const ICON_ON = '/logo-icon.svg';
 const SELECTOR = 'link[rel="icon"][type="image/svg+xml"]';
 /** Browsers redraw tab icons lazily: much shorter than this and frames get skipped. */
 const FRAME_MS = 160;
 
-// Site palette: ink badge (echoes the round mark in the logo), pale surface blue. The energised
-// file in /public uses the same shapes with the fins in the brand accent, #0462d3.
+// Light badge with a dark T, like the white version of the logo: it stands out on dark and light
+// tab bars alike. The energised file in /public uses the same shapes with the bolt in #7fb2ff.
 const INK = '#161819';
 const LIVE = '#DCE7F3';
 const IDLE = '#6f7b87';
-const GLOW = '#7fb2ff';
 
-const BUSHINGS = ['M8 6h4v6H8z', 'M14 4h4v8h-4z', 'M20 6h4v6h-4z'];
-const GAPS = ['M12 8h2v2h-2z', 'M18 8h2v2h-2z'];
-const TANK = 'M6 12h20v2H6zM8 14h16v12H8z';
-const FINS = 'M10 16h2v8h-2zM14 16h4v8h-4zM20 16h2v8h-2z';
+const T = 'M6.2 6H25.8A14 14 0 0 1 29.86 14H18V29.86A14 14 0 0 1 14 29.86V14H2.14A14 14 0 0 1 6.2 6z';
+const BOLT = 'M6 12.6 17 6 15.6 9 26 7.6 15 14 16.4 11z';
+const BOLT_START = 'M6 12.6 17 6 15.6 9 16.4 11z';
 
-/** One frame: how many phases are live, which gaps glow between them, and the tank and fin colours. */
-function frame(live: number, gaps: number[], tank: string, fins: string): string {
+/** One frame: the badge colour and, while there is current, the (white) bolt. */
+function frame(badge: string, bolt?: string): string {
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="${INK}"/>` +
-    BUSHINGS.map((d, i) => `<path fill="${i < live ? LIVE : IDLE}" d="${d}"/>`).join('') +
-    gaps.map((i) => `<path fill="${GLOW}" d="${GAPS[i]}"/>`).join('') +
-    `<path fill="${tank}" d="${TANK}"/><path fill="${fins}" d="${FINS}"/></svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="${badge}"/>` +
+    `<path fill="${INK}" d="${T}"/>${bolt ? `<path fill="#fff" d="${bolt}"/>` : ''}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-const ICON_OFF = frame(0, [], IDLE, INK);
-const POWER_UP = [frame(1, [0], IDLE, INK), frame(2, [1], IDLE, INK), frame(3, [0, 1], LIVE, GLOW)];
+const ICON_OFF = frame(IDLE);
+const POWER_UP = [frame(IDLE, BOLT_START), frame(IDLE, BOLT), frame(LIVE, BOLT)];
 
 export function TabIcon() {
   useEffect(() => {
